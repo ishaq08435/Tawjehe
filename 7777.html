@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عداد توجيهي 2026</title>
+    <style>
+        /* تنسيق الصفحة لتكون العناصر في المنتصف تماماً */
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f2f5; /* لون خلفية هادئ */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* المربع الأبيض الرئيسي في منتصف الشاشة */
+        .main-card {
+            background: white;
+            padding: 40px;
+            border-radius: 35px; /* زوايا منحنية مثل الصورة */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            width: 90%;
+            max-width: 700px;
+        }
+
+        .title {
+            color: #1a202c;
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        /* تقسيم المربعات الصغيرة للأرقام */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .time-box {
+            background: #f8fafc;
+            flex: 1;
+            padding: 20px 10px;
+            border-radius: 20px;
+            min-width: 80px;
+        }
+
+        .number {
+            display: block;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #5a67d8; /* لون أزرق مثل التطبيقات الاحترافية */
+        }
+
+        .label {
+            color: #718096;
+            font-size: 1rem;
+        }
+
+        /* شريط المعلومات السفلي */
+        .footer-info {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 18px;
+            color: #4a5568;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* تنسيق للجوال */
+        @media (max-width: 500px) {
+            .number { font-size: 1.8rem; }
+            .time-box { min-width: 60px; padding: 15px 5px; }
+            .title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="title">الوقت المتبقي لأول امتحان توجيهي لطلاب الصف الثاني عشر</div>
+        
+        <div class="countdown-container">
+            <div class="time-box">
+                <span id="days" class="number">00</span>
+                <span class="label">يوم</span>
+            </div>
+            <div class="time-box">
+                <span id="hours" class="number">00</span>
+                <span class="label">ساعة</span>
+            </div>
+            <div class="time-box">
+                <span id="minutes" class="number">00</span>
+                <span class="label">دقيقة</span>
+            </div>
+            <div class="time-box">
+                <span id="seconds" class="number">00</span>
+                <span class="label">ثانية</span>
+            </div>
+        </div>
+
+        <div class="footer-info">
+            <span>📅</span>
+            <span>موعد الامتحان: 25 حزيران 2026 – الساعة 10:00 صباحاً</span>
+        </div>
+    </div>
+
+    <script>
+        // تحديد تاريخ الهدف (25 يونيو 2026 الساعة 10 صباحاً)
+        const targetDate = new Date("June 25, 2026 10:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // حساب الوقت
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // تحديث الأرقام في الصفحة
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+
+            // إذا انتهى الوقت
+            if (distance < 0) {
+                clearInterval(x);
+                document.querySelector(".countdown-container").innerHTML = "<h2>بدأ الامتحان! بالتوفيق</h2>";
+            }
+        }
+
+        // تحديث العداد كل ثانية واحدة (1000 مللي ثانية)
+        const x = setInterval(updateCountdown, 1000);
+
+        // تشغيل الدالة فوراً عند فتح الصفحة لكي لا يظهر 00 في البداية
+        updateCountdown();
+    </script>
+</body>
+</html>
